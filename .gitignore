@@ -25,3 +25,18 @@ __pycache__/
 .vscode/
 .idea/
 DerivedData/
+
+# Build output, local settings and temporary files
+build/
+venv/
+env/
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.swp
+*~
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/config/pet_config.json

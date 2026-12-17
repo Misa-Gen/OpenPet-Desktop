@@ -44,3 +44,5 @@ open dist/OpenPet.app
 [架构](docs/architecture.md) · [动画](docs/animation-guide.md) · [常见问题](docs/troubleshooting.md) · [隐私](PRIVACY.md) · [贡献](CONTRIBUTING.md)
 
 代码采用 [MIT](LICENSE)。示例图片采用 [CC0](examples/default-pet/LICENSE)。用户自行添加的素材保留其原有权利。
+
+[安装 FAQ、打包与二次创作](docs/faq.md)
