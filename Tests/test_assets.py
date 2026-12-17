@@ -36,6 +36,12 @@ class PackTest(unittest.TestCase):
         manifest = json.loads((self.work/"pack.json").read_text(encoding="utf-8"))
         self.assertEqual(list(manifest["clips"]),["idle"])
 
+    def test_static_omits_unused_frames(self):
+        self.cfg["animation"]["mode"] = "static"
+        self.pic.save(self.idle/"001.png")
+        self.validate(self.work)
+        self.assertEqual([p.name for p in (self.work/"frames/idle").glob("*.png")], ["000.png"])
+
     def test_required(self):
         self.source.unlink()
         with self.assertRaisesRegex(check.Problem,"必填"):

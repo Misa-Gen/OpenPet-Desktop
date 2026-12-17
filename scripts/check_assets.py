@@ -185,6 +185,8 @@ def pack(config, root, stage=None):
                 missing.append(name)
                 continue
             frames = []
+            if animation["mode"] == "static":
+                files = files[:1]
             for path in files:
                 with Image.open(path) as im:
                     if im.format != {"png":"PNG","gif":"GIF","webp":"WEBP"}[path.suffix[1:]]:
@@ -211,8 +213,7 @@ def pack(config, root, stage=None):
                         if stage:
                             (stage / rel).parent.mkdir(parents=True,exist_ok=True)
                             image.save(stage / rel)
-            if animation["mode"] != "static" or name == "idle":
-                clips[name] = frames[:1] if animation["mode"] == "static" else frames
+            clips[name] = frames
         except (OSError,ValueError,EOFError,SyntaxError) as e:
             issues.append(f"{name} · {clip['directory']} · {e}")
     if issues:

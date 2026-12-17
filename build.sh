@@ -47,6 +47,7 @@ else
   xcrun lipo -create "${bins[@]}" -output "$contents/MacOS/OpenPet"
 fi
 xcrun swift -module-cache-path "$PWD/.build/modules" scripts/build_icon.swift "$stage"
+mv "$contents/Resources/icon.png" "$stage/icon.png"
 iconutil -c icns "$stage/OpenPet.iconset" -o "$contents/Resources/OpenPet.icns"
 codesign --force --sign - --timestamp=none "$bundle"
 codesign --verify --strict "$bundle"
