@@ -1,0 +1,399 @@
+{
+  "$schema": "./pet_config.schema.json",
+  "schemaVersion": 1,
+  "pet": {
+    "id": "my-pet",
+    "name": "My Pet",
+    "species": "cat",
+    "breed": "",
+    "description": "",
+    "language": "zh-Hans"
+  },
+  "application": {
+    "name": "My Desktop Pet",
+    "bundleIdentifier": "org.example.desktop-pet",
+    "version": "1.0.0",
+    "icon": "assets/icon/icon.png"
+  },
+  "window": {
+    "width": 144,
+    "height": 184,
+    "scale": 1,
+    "transparent": true,
+    "alwaysOnTop": true,
+    "avoidKeyboardFocus": true,
+    "rememberPosition": true
+  },
+  "animation": {
+    "mode": "frames",
+    "renderFPS": 60,
+    "defaultFPS": 12,
+    "transitionDurationMs": 150,
+    "frameWidth": 192,
+    "frameHeight": 208,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.9
+    },
+    "breathingDepth": 0.014,
+    "jumpHeight": 34,
+    "jumpSeconds": 0.85,
+    "rigConfig": "rig.json"
+  },
+  "personality": {
+    "active": "natural",
+    "profiles": {
+      "natural": {
+        "title": "自然",
+        "autonomous": true,
+        "actionIntervalSeconds": [
+          28,
+          65
+        ],
+        "walkIntervalSeconds": [
+          55,
+          95
+        ],
+        "sleepAfterSeconds": 180,
+        "pounceCooldownSeconds": 55,
+        "actionWeights": {
+          "groom": 3,
+          "stretch": 2,
+          "yawn": 1,
+          "tail": 2,
+          "happy": 1,
+          "pounce": 1
+        }
+      },
+      "lazy": {
+        "title": "慵懒",
+        "autonomous": true,
+        "actionIntervalSeconds": [
+          65,
+          110
+        ],
+        "walkIntervalSeconds": [
+          145,
+          210
+        ],
+        "sleepAfterSeconds": 85,
+        "pounceCooldownSeconds": 0,
+        "actionWeights": {
+          "groom": 3,
+          "stretch": 3,
+          "yawn": 4,
+          "tail": 1,
+          "happy": 0,
+          "pounce": 0
+        }
+      },
+      "lively": {
+        "title": "活泼",
+        "autonomous": true,
+        "actionIntervalSeconds": [
+          10,
+          22
+        ],
+        "walkIntervalSeconds": [
+          25,
+          48
+        ],
+        "sleepAfterSeconds": 360,
+        "pounceCooldownSeconds": 24,
+        "actionWeights": {
+          "groom": 1,
+          "stretch": 1,
+          "yawn": 1,
+          "tail": 1,
+          "happy": 3,
+          "pounce": 4
+        }
+      },
+      "cuddly": {
+        "title": "黏人",
+        "autonomous": true,
+        "actionIntervalSeconds": [
+          16,
+          34
+        ],
+        "walkIntervalSeconds": [
+          65,
+          105
+        ],
+        "sleepAfterSeconds": 240,
+        "pounceCooldownSeconds": 90,
+        "actionWeights": {
+          "groom": 1,
+          "stretch": 1,
+          "yawn": 1,
+          "tail": 2,
+          "happy": 4,
+          "pounce": 1
+        }
+      },
+      "focus": {
+        "title": "专注",
+        "autonomous": false,
+        "actionIntervalSeconds": [
+          60,
+          90
+        ],
+        "walkIntervalSeconds": [
+          120,
+          150
+        ],
+        "sleepAfterSeconds": 0,
+        "pounceCooldownSeconds": 0,
+        "actionWeights": {
+          "groom": 0,
+          "stretch": 0,
+          "yawn": 0,
+          "tail": 0,
+          "happy": 0,
+          "pounce": 0
+        }
+      }
+    }
+  },
+  "automatic": true,
+  "movement": {
+    "enabled": true,
+    "walkSpeed": 90,
+    "runSpeed": 210,
+    "dragRunThreshold": 250,
+    "maxWalkDistance": 420,
+    "pauseProbability": 0.35,
+    "pauseSeconds": 0.75,
+    "avoidScreenEdges": true,
+    "edgeInset": 12,
+    "rememberFavoriteSpot": true,
+    "bedPositions": [
+      0.08,
+      0.21,
+      0.79,
+      0.92
+    ]
+  },
+  "sleep": {
+    "enabled": true,
+    "durationSeconds": [
+      20,
+      60
+    ],
+    "breathingPeriodSeconds": 3.75,
+    "wakeSequence": [
+      "wake",
+      "yawn",
+      "stretch",
+      "walk"
+    ]
+  },
+  "interaction": {
+    "enabled": true,
+    "doubleClick": "jump",
+    "drag": "run",
+    "hover": "petting",
+    "hoverDelaySeconds": 0.35,
+    "followCursor": true,
+    "cursorRange": 355,
+    "pounceProbability": 0.15,
+    "interactionCooldownSeconds": 3
+  },
+  "audio": {
+    "enabled": false,
+    "volume": 0.45,
+    "sounds": {
+      "happy": "assets/sounds/happy.wav"
+    }
+  },
+  "dialogue": {
+    "enabled": false,
+    "messages": {
+      "happy": [
+        "今天也很开心！"
+      ],
+      "sleep": [
+        "我要休息啦。"
+      ]
+    }
+  },
+  "actions": {
+    "idle": {
+      "title": "待机",
+      "directory": "assets/idle",
+      "required": true,
+      "loop": true,
+      "mirrorLeft": false,
+      "fps": 8,
+      "next": "idle"
+    },
+    "walk": {
+      "title": "散散步",
+      "directory": "assets/walk",
+      "required": false,
+      "loop": true,
+      "mirrorLeft": true,
+      "next": "idle"
+    },
+    "run": {
+      "title": "跑一跑",
+      "directory": "assets/run",
+      "required": false,
+      "loop": true,
+      "mirrorLeft": true,
+      "next": "idle"
+    },
+    "jump": {
+      "title": "跳一下",
+      "directory": "assets/jump",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "sleep": {
+      "title": "睡觉",
+      "directory": "assets/sleep",
+      "required": false,
+      "loop": true,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "wake": {
+      "title": "睡醒",
+      "directory": "assets/wake",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "yawn": {
+      "title": "打哈欠",
+      "directory": "assets/yawn",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "stretch": {
+      "title": "伸懒腰",
+      "directory": "assets/stretch",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "groom": {
+      "title": "洗脸",
+      "directory": "assets/groom",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "tail": {
+      "title": "摇尾巴",
+      "directory": "assets/tail",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "roll": {
+      "title": "翻肚皮",
+      "directory": "assets/roll",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "happy": {
+      "title": "开心",
+      "directory": "assets/interact/happy",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "wave": {
+      "title": "挥爪",
+      "directory": "assets/interact/wave",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "curious": {
+      "title": "好奇",
+      "directory": "assets/interact/curious",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "petting": {
+      "title": "摸摸",
+      "directory": "assets/interact/petting",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "pounce": {
+      "title": "扑一下",
+      "directory": "assets/interact/pounce",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": true,
+      "next": "idle"
+    },
+    "look": {
+      "title": "看看",
+      "directory": "assets/interact/look",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": true,
+      "next": "idle"
+    },
+    "lift": {
+      "title": "拎起",
+      "directory": "assets/interact/lift",
+      "required": false,
+      "loop": true,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "tilt": {
+      "title": "歪头",
+      "directory": "assets/interact/tilt",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "knead": {
+      "title": "踩奶",
+      "directory": "assets/interact/knead",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "peek": {
+      "title": "探头",
+      "directory": "assets/interact/peek",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    },
+    "sad": {
+      "title": "委屈",
+      "directory": "assets/interact/sad",
+      "required": false,
+      "loop": false,
+      "mirrorLeft": false,
+      "next": "idle"
+    }
+  }
+}

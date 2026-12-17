@@ -1,0 +1,11 @@
+Sunbeam | Original OpenPet sample artwork
+SPDX-License-Identifier: CC0-1.0
+
+To the extent possible under law, the OpenPet Desktop contributors have
+waived all copyright and related or neighboring rights in the example
+PNG artwork in this directory under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The sample was rendered by scripts/draw_example.swift. Code and
+configuration are covered separately by the repository MIT License.
+Personal artwork supplied by users remains subject to its own terms.

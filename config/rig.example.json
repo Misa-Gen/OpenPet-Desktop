@@ -1,0 +1,59 @@
+{
+  "stride": 72,
+  "layers": [
+    {
+      "file": "assets/rig/farHind.png",
+      "pivot": [
+        132,
+        275
+      ],
+      "degrees": -23,
+      "phase": 0.215
+    },
+    {
+      "file": "assets/rig/farFront.png",
+      "pivot": [
+        243,
+        275
+      ],
+      "degrees": 23,
+      "phase": 0
+    },
+    {
+      "file": "assets/rig/tail.png",
+      "pivot": [
+        97,
+        238
+      ],
+      "degrees": 10,
+      "phase": 0
+    },
+    {
+      "file": "assets/rig/body.png",
+      "pivot": [
+        191,
+        261
+      ],
+      "degrees": 0,
+      "phase": 0
+    },
+    {
+      "file": "assets/rig/hind.png",
+      "pivot": [
+        132,
+        275
+      ],
+      "degrees": 23,
+      "phase": 0.215
+    },
+    {
+      "file": "assets/rig/front.png",
+      "pivot": [
+        243,
+        275
+      ],
+      "degrees": -23,
+      "phase": 0
+    }
+  ]
+}

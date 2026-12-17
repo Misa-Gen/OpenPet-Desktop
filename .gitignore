@@ -1,0 +1,27 @@
+# Local content is private by default
+/assets/**
+!/assets/**/
+!/assets/**/.gitkeep
+!/assets/README.md
+/config/*
+!/config/*.example.json
+!/config/*.schema.json
+!/config/README.md
+.env*
+!.env.example
+.build/
+dist/
+.venv/
+*.app/
+*.dmg
+*.zip
+*.xcarchive/
+*.log
+*.pem
+*.key
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+DerivedData/
